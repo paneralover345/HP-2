@@ -1,0 +1,136 @@
+/* HPstyles.css */
+:root{
+  --primary:#4b2e83;
+  --accent:gold;
+  --card-bg: rgba(255,255,255,0.92);
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #f2f2f2 url("images/hogwarts-bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  color: #222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Header */
+.site-header {
+  background: rgba(30, 30, 60, 0.95);
+  color: #f5f5f5;
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.brand { display:flex; align-items:center; gap:12px; }
+.crest { width:60px; height:auto; }
+
+.top-nav a {
+  color: #f5f5f5;
+  margin-left: 15px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+.top-nav a:hover { color: var(--accent); }
+
+/* Shared Card and reusable class */
+.card, .panel {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 20px auto;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+  max-width: 980px;
+}
+
+.panel { padding:12px; }
+
+/* Buttons */
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.btn:hover { background: var(--accent); color:#222; }
+.btn.ghost { background: transparent; border:2px solid var(--primary); color:var(--primary); }
+.btn.small { padding:6px 10px; font-size:0.9em; }
+
+/* Intro */
+.intro-card { max-width:760px; text-align:center; }
+.intro-card h2 { font-family:'Cinzel',serif; color:var(--primary); }
+
+/* Grid layout (CSS Grid) */
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.quiz-card { grid-column:1; }
+.sidebar { grid-column:2; }
+
+/* Form styles */
+form ol { padding-left: 22px; }
+form li { margin-bottom: 18px; }
+.form-actions { display:flex; gap:10px; justify-content:center; margin-top:10px; }
+
+/* Result card */
+.result-card { margin-top: 20px; background: rgba(255,255,240,0.95); text-align:center; }
+
+/* Gallery */
+.gallery-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap:10px; }
+.gallery-img { width:100%; border-radius:10px; transition: transform 0.3s ease; }
+.gallery-img:hover { transform: scale(1.05); }
+
+/* Spells Table */
+.spells-table { width:100%; border-collapse: collapse; margin-top:10px; }
+.spells-table th, .spells-table td { border:1px solid #999; padding:8px; text-align:left; }
+.spells-table th { background-color:var(--primary); color:white; }
+
+/* Newsletter */
+.newsletter-card { max-width:720px; margin:40px auto; text-align:center; }
+#signupForm { display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:15px; }
+#signupForm input, #signupForm select { width:80%; padding:8px; border-radius:6px; border:1px solid #999; font-size:1em; }
+
+/* Hidden util */
+.hidden { display:none; }
+
+/* Footer */
+.site-footer { text-align:center; padding:15px 0; background: rgba(30,30,60,0.95); color:#f5f5f5; }
+
+/* Responsive - two screen sizes at minimum */
+@media (max-width: 900px) {
+  .content-grid { grid-template-columns: 1fr; padding: 0 12px; }
+  .header-inner { padding: 0 12px; }
+  #signupForm input, #signupForm select { width: 95%; }
+}
+
+/* Animation: fade-in for main cards */
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(12px); }
+  to { opacity:1; transform: translateY(0); }
+}
+.card { animation: fadeInUp 400ms ease both; }

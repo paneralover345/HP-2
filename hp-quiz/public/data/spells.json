@@ -1,0 +1,7 @@
+[
+  {"rank": 1, "spell": "Expelliarmus", "usage": "Disarm opponent"},
+  {"rank": 2, "spell": "Lumos", "usage": "Light wand tip"},
+  {"rank": 3, "spell": "Alohomora", "usage": "Unlock doors"},
+  {"rank": 4, "spell": "Wingardium Leviosa", "usage": "Levitate objects"},
+  {"rank": 5, "spell": "Expecto Patronum", "usage": "Summon Patronus"}
+]
